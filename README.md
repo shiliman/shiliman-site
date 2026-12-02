@@ -2,6 +2,8 @@
 
 一个单文件静态站：帕秋莉·诺蕾姬的立绘 + 关键词自动回复。没有框架、没有构建、没有后端。
 
+线上：<https://shiliman.github.io/shiliman-site/>
+
 ## 本地看
 
 ```bash
