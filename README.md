@@ -14,7 +14,7 @@ python -m http.server 8137
 ## 部署到 GitHub Pages（三步，网页操作，不用命令行）
 
 1. **建仓库**：打开 <https://github.com/new>，Repository name 填 `shiliman-site`，选 **Public**，不要勾 README/.gitignore，点 Create。
-2. **上传文件**：在空仓库页点 **uploading an existing file**，把本目录下这些拖进去（`index.html`、`assets/`、`README.md`、`.gitignore`），点 Commit changes。
+2. **上传文件**：在空仓库页点 **uploading an existing file**，把 `index.html`、`README.md` 和整个 `assets` 文件夹一起拖进虚线框，等进度条走完，点 Commit changes。
 3. **开 Pages**：仓库 **Settings → Pages**，Source 选 **Deploy from a branch**，Branch 选 **main** + **/(root)**，Save。
 
 等 1–2 分钟，地址是：
