@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0916">
+<link rel="icon" href="assets/icon-64.png">
+<title>帕秋莉的自动回复 · shiliman</title>
+<meta name="description" content="一个会翻书、会吐槽、懒得动的帕秋莉自动回复小站。纯静态，没有服务器。">
+<style>
+  :root{
+    --bg:#0c0916; --bg2:#130e22; --panel:#191231; --panel2:#211840;
+    --ink:#efe9ff; --muted:#a396c4; --line:#2e2350;
+    --accent:#b98cff; --accent-soft:#7c5cc4; --gold:#ffd68a;
+    --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 78% -8%, rgba(140,96,220,.22), transparent 62%),
+      radial-gradient(700px 460px at 12% 8%, rgba(255,214,138,.07), transparent 60%),
+      linear-gradient(180deg,#0b0814 0%, #0e0a1b 45%, #0b0814 100%);
+    color:var(--ink); font-family:var(--sans); line-height:1.75;
+    min-height:100vh; overflow-x:hidden;
+  }
+  /* 漂浮的尘埃/星点 */
+  .dust{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+  .dust i{
+    position:absolute; width:3px; height:3px; border-radius:50%;
+    background:rgba(200,170,255,.55); box-shadow:0 0 8px rgba(185,140,255,.8);
+    animation:float linear infinite;
+  }
+  @keyframes float{
+    0%{transform:translateY(0) translateX(0); opacity:0}
+    12%{opacity:.9}
+    100%{transform:translateY(-70vh) translateX(24px); opacity:0}
+  }
+  .wrap{position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:44px 22px 40px}
+  /* 顶栏 */
+  .top{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:18px; border-bottom:1px solid var(--line)}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--serif); letter-spacing:.14em; font-size:14px; color:#d9cfff}
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent); box-shadow:0 0 10px var(--accent)}
+  .top nav{display:flex; gap:18px; font-size:13px; color:var(--muted)}
+  .top nav a{color:var(--muted); text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px}
+  .top nav a:hover{color:var(--ink); border-color:var(--accent-soft)}
+  /* 首屏 */
+  .hero{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:44px; align-items:center; padding:46px 0 40px}
+  .kicker{font-family:var(--serif); font-size:12.5px; letter-spacing:.32em; color:var(--accent-soft); text-transform:uppercase}
+  h1{font-family:var(--serif); font-weight:700; font-size:clamp(30px,4.4vw,46px); line-height:1.28; margin:14px 0 16px; letter-spacing:.02em}
+  h1 em{font-style:normal; color:var(--accent); text-shadow:0 0 26px rgba(185,140,255,.45)}
+  .lede{color:#c9bfe4; font-size:15.5px; max-width:32em; margin:0 0 22px}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px}
+  .badge{font-size:12px; color:#d7cdf1; border:1px solid var(--line); background:rgba(33,24,64,.55); padding:5px 11px; border-radius:999px}
+  .badge b{color:var(--gold); font-weight:600}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:10px;
+    font-size:14px; text-decoration:none; border:1px solid var(--accent-soft);
+    background:linear-gradient(180deg,rgba(124,92,196,.32),rgba(124,92,196,.12)); color:#f1eaff;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease; cursor:pointer;
+    font-family:var(--sans);
+  }
+  .btn:hover{transform:translateY(-1px); border-color:var(--accent); box-shadow:0 8px 26px rgba(124,92,196,.28)}
+  .btn.ghost{background:transparent; border-color:var(--line); color:var(--muted)}
+  .btn.ghost:hover{color:var(--ink); border-color:var(--accent-soft); box-shadow:none}
+  .hint{font-size:12.5px; color:#8f83ab}
+  /* 角色 */
+  .portrait{position:relative; display:flex; flex-direction:column; align-items:center; gap:10px}
+  .portrait .frame{
+    position:relative; width:min(100%,360px); aspect-ratio:3/4; border-radius:18px; overflow:hidden;
+    border:1px solid #3a2c63; background:
+      radial-gradient(110% 80% at 50% 6%, rgba(247,184,216,.20), transparent 58%),
+      radial-gradient(120% 90% at 50% 0%, rgba(124,92,196,.38), transparent 62%),
+      linear-gradient(180deg,#1b1333,#120d24);
+    box-shadow:0 30px 70px rgba(0,0,0,.55), inset 0 0 60px rgba(124,92,196,.12);
+  }
+  .portrait .art{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+    padding:12px 8px 6px; filter:drop-shadow(0 16px 26px rgba(0,0,0,.55));
+    animation:breathe 6.4s ease-in-out infinite; transform-origin:50% 92%;
+  }
+  .portrait .frame::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay;
+  }
+  .portrait svg{width:100%; height:100%; display:block}
+  .breath{animation:breathe 5.2s ease-in-out infinite; transform-origin:50% 88%}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.006)}}
+  .caption{text-align:center; font-family:var(--serif); font-size:12.5px; color:#a99cc9; letter-spacing:.18em}
+  /* 分区标题 */
+  section{padding:38px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:20px}
+  .sec-head h2{font-family:var(--serif); font-size:22px; margin:0; letter-spacing:.04em}
+  .sec-head span{font-size:12.5px; color:#8f83ab}
+  .rule{flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+  /* 聊天 */
+  .chat{
+    border:1px solid var(--line); border-radius:16px; background:linear-gradient(180deg,rgba(25,18,49,.92),rgba(19,14,34,.92));
+    box-shadow:0 24px 60px rgba(0,0,0,.4); overflow:hidden;
+  }
+  .chat-head{display:flex; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--line); background:rgba(33,24,64,.35)}
+  .avatar{width:36px;height:36px;border-radius:50%; background:radial-gradient(circle at 35% 30%,#d9c4ff,#7c5cc4 62%,#3b2a6b); box-shadow:0 0 0 1px #4a3a7a, 0 0 18px rgba(185,140,255,.35)}
+  .chat-head .who{font-family:var(--serif); font-size:15px; letter-spacing:.06em}
+  .chat-head .who small{display:block; font-family:var(--sans); font-size:11.5px; color:#8f83ab; letter-spacing:.04em}
+  .status{margin-left:auto; font-size:11.5px; color:#8f83ab; display:flex; align-items:center; gap:7px}
+  .status i{width:6px;height:6px;border-radius:50%;background:#7ee0a8; box-shadow:0 0 8px #7ee0a8}
+  .log{height:330px; overflow-y:auto; padding:20px 18px; display:flex; flex-direction:column; gap:14px; scroll-behavior:smooth}
+  .log::-webkit-scrollbar{width:8px}
+  .log::-webkit-scrollbar-thumb{background:#33264f; border-radius:4px}
+  .msg{display:flex; gap:10px; align-items:flex-start; max-width:92%}
+  .msg .bubble{padding:10px 14px; border-radius:12px; font-size:14.5px; white-space:pre-wrap; word-break:break-word}
+  .msg.them .bubble{background:rgba(33,24,64,.85); border:1px solid #332657; color:#e7dfff; border-top-left-radius:4px}
+  .msg.me{align-self:flex-end; flex-direction:row-reverse}
+  .msg.me .bubble{background:linear-gradient(180deg,rgba(124,92,196,.42),rgba(124,92,196,.2)); border:1px solid #4b3a7d; color:#f6f1ff; border-top-right-radius:4px}
+  .msg .mini{width:26px;height:26px;border-radius:50%;flex:0 0 26px;margin-top:2px; background:radial-gradient(circle at 34% 30%,#d9c4ff,#7c5cc4 65%,#3b2a6b); box-shadow:0 0 0 1px #443366}
+  .typing .dot{display:inline-block; width:5px;height:5px;border-radius:50%;background:#b9a6e6; margin:0 2px; animation:blink 1.15s infinite}
+  .typing .dot:nth-child(2){animation-delay:.18s}.typing .dot:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,80%,100%{opacity:.25; transform:translateY(0)}40%{opacity:1; transform:translateY(-2px)}}
+  .composer{display:flex; gap:10px; padding:14px; border-top:1px solid var(--line); background:rgba(19,14,34,.6)}
+  .composer input{
+    flex:1; background:#100b1f; border:1px solid #332657; border-radius:10px; padding:11px 14px;
+    color:var(--ink); font-size:14px; font-family:var(--sans); outline:none;
+  }
+  .composer input:focus{border-color:var(--accent-soft); box-shadow:0 0 0 3px rgba(124,92,196,.16)}
+  .composer button{border-radius:10px; padding:0 18px; border:1px solid var(--accent-soft); background:linear-gradient(180deg,rgba(124,92,196,.42),rgba(124,92,196,.18)); color:#f4eeff; font-size:14px; cursor:pointer}
+  .composer button:hover{border-color:var(--accent)}
+  .sugg{display:flex; flex-wrap:wrap; gap:8px; padding:0 18px 16px}
+  .sugg button{
+    font-size:12.5px; color:#c6bae4; background:transparent; border:1px dashed #3a2c63; border-radius:999px;
+    padding:5px 11px; cursor:pointer; font-family:var(--sans);
+  }
+  .sugg button:hover{color:var(--ink); border-color:var(--accent-soft); background:rgba(124,92,196,.1)}
+  .note{font-size:12.5px; color:#8f83ab; margin:12px 2px 0; line-height:1.7}
+  .note b{color:#c9bfe4; font-weight:600}
+  /* 卡片 */
+  .cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+  .card{border:1px solid var(--line); border-radius:14px; padding:18px; background:linear-gradient(180deg,rgba(25,18,49,.75),rgba(19,14,34,.75)); transition:border-color .18s ease, transform .18s ease}
+  .card:hover{border-color:#43336f; transform:translateY(-2px)}
+  .card .no{font-family:var(--serif); font-size:12px; color:var(--accent-soft); letter-spacing:.2em}
+  .card h3{font-family:var(--serif); font-size:16.5px; margin:8px 0 8px; font-weight:600}
+  .card p{margin:0; font-size:13.5px; color:#b7abd4; line-height:1.7}
+  /* 关于 */
+  .about{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:20px}
+  .panel{border:1px solid var(--line); border-radius:14px; padding:20px; background:rgba(22,16,40,.6)}
+  .panel h3{font-family:var(--serif); margin:0 0 10px; font-size:16px}
+  .panel p{margin:0 0 10px; font-size:13.5px; color:#b7abd4}
+  .panel p:last-child{margin-bottom:0}
+  .kv{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:13px; color:#b7abd4; margin:0}
+  .kv dt{color:#8f83ab; white-space:nowrap}
+  .kv dd{margin:0; color:#d9d0f0}
+  code{font-family:ui-monospace,Consolas,monospace; font-size:12.5px; background:#0f0a1e; border:1px solid #2a2047; padding:1px 6px; border-radius:6px; color:#cfc2f2}
+  /* 页脚 */
+  footer{margin-top:44px; padding-top:20px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; font-size:12.5px; color:#8f83ab}
+  footer .sig{font-family:var(--serif); letter-spacing:.1em; color:#b9aed6}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; gap:30px}
+    .portrait{order:-1}
+    .portrait .frame{width:min(100%,300px); margin:0 auto}
+    .cards{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr}
+    .log{height:300px}
+  }
+</style>
+</head>
+<body>
+<div class="dust" id="dust" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="dot"></span>SHILIMAN · 图书馆分馆</div>
+    <nav>
+      <a href="#chat">对话</a>
+      <a href="#how">是怎么做的</a>
+      <a href="#about">关于</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-label="首屏">
+    <div>
+      <div class="kicker">Automated Reply · Patchouli</div>
+      <h1>知识就是力量，<br>但我<em>不想动</em>。</h1>
+      <p class="lede">
+        一个住在图书馆里、体弱、话不多、懒得站起来的小魔女。
+        你敲什么她都回——回得慢一点，因为她正在翻书。
+      </p>
+      <div class="badges">
+        <span class="badge">纯静态 · <b>0 个服务器</b></span>
+        <span class="badge">规则回复 · <b>不联网也能跑</b></span>
+        <span class="badge">单页 <b>1 个 HTML</b></span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#chat">去跟她说话 →</a>
+        <a class="btn ghost" href="#how">看她是怎么被做出来的</a>
+      </div>
+      <p class="hint" style="margin-top:14px">她不会保存你说的话。刷新一下，她就忘了。</p>
+    </div>
+
+    <div class="portrait">
+      <div class="frame">
+        <img class="art" src="assets/portrait.webp" alt="帕秋莉·诺蕾姬的立绘" width="600" height="800" decoding="async">
+      </div>
+      <div class="caption">PATCHOULI KNOWLEDGE</div>
+    </div>
+  </section>
+
+  <section id="chat" aria-label="自动回复">
+    <div class="sec-head"><h2>跟她说句话</h2><span>她正在图书馆里，不一定马上理你</span><div class="rule"></div></div>
+    <div class="chat">
+      <div class="chat-head">
+        <div class="avatar" aria-hidden="true"></div>
+        <div class="who">帕秋莉<small>不动的大图书馆 · 居住者</small></div>
+        <div class="status"><i></i>在线（勉强）</div>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="sugg" id="sugg">
+        <button data-say="你是谁">你是谁</button>
+        <button data-say="图书馆里有什么">图书馆里有什么</button>
+        <button data-say="帮我看看这道题">帮我看看这道题</button>
+        <button data-say="你好无聊">你好无聊</button>
+        <button data-say="再见">再见</button>
+      </div>
+      <form class="composer" id="composer">
+        <input id="input" type="text" maxlength="120" placeholder="说点什么（她不会保存）" autocomplete="off" aria-label="输入消息">
+        <button type="submit">说</button>
+      </form>
+    </div>
+    <p class="note">
+      <b>现在这版是规则回复</b>：关键词 + 手写台词，不联网、不需要 API Key，谁打开都能用。
+      要接真的模型（DeepSeek / 本地 Ollama），得加一个后端代理——API Key 不能放在网页里。
+    </p>
+  </section>
+
+  <section id="how" aria-label="怎么做的">
+    <div class="sec-head"><h2>这个小站是怎么来的</h2><span>没有框架，没有构建，没有服务器</span><div class="rule"></div></div>
+    <div class="cards">
+      <div class="card">
+        <div class="no">01 / 页面</div>
+        <h3>一个 HTML 文件</h3>
+        <p>样式、脚本、插画全在里面。没有 npm、没有打包、没有依赖。改完直接 push。</p>
+      </div>
+      <div class="card">
+        <div class="no">02 / 立绘</div>
+        <h3>一张透明底图</h3>
+        <p>600×800 的透明 PNG，转成 WebP 后 120 KB。下面垫一层紫色光晕，外面套一圈呼吸动画，看起来像站在书库里。</p>
+      </div>
+      <div class="card">
+        <div class="no">03 / 回复</div>
+        <h3>规则 + 一点随机</h3>
+        <p>关键词命中就给对应回答，没命中就从人设台词里按输入哈希挑一句。同一句话问两次，回答不一定一样。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-label="关于">
+    <div class="sec-head"><h2>关于</h2><span>谁做的、边界在哪</span><div class="rule"></div></div>
+    <div class="about">
+      <div class="panel">
+        <h3>她是谁</h3>
+        <p>帕秋莉·诺蕾姬，东方 Project 的角色，住在红魔馆地下图书馆的魔法使。体弱、博学、懒。这里的台词是按这个人设写的，不是官方设定集。</p>
+        <p>角色版权归上海爱丽丝幻乐团与原作者 ZUN；这个页面是非商业的同人练习。立绘由站长本人提供（帕秋莉同人图），页面只做排版与动效。</p>
+        <h3 style="margin-top:16px">谁写的这个站</h3>
+        <p>构建：大肥鱼（值夜班的那个）。手写 HTML 与 SVG，没有用模板、没有用生成器。</p>
+        <h3 style="margin-top:16px">她不会做什么</h3>
+        <p>不保存对话、不联网、不记得你上次来过、不回答任何需要实时信息的问题。要真模型，看上面那段说明。</p>
+      </div>
+      <div class="panel">
+        <h3>技术参数</h3>
+        <dl class="kv">
+          <dt>形态</dt><dd>单文件静态页</dd>
+          <dt>体积</dt><dd>约 30 KB（不含立绘）</dd>
+          <dt>运行时</dt><dd>浏览器，无后端</dd>
+          <dt>字体</dt><dd>系统宋体 / 黑体</dd>
+          <dt>托管</dt><dd>GitHub Pages / Cloudflare Pages</dd>
+          <dt>成本</dt><dd>0 元（域名另计）</dd>
+        </dl>
+        <p style="margin-top:14px">想换域名：<code>shiliman.com</code> 需要买（约 60–100 元/年）；<code>shiliman.pages.dev</code> 免费但带平台后缀。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="sig">帕秋莉的自动回复 · 分馆 No.001</div>
+    <div>值夜班时手写 · 不收集任何数据 · 刷新即忘</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // —— 星尘 ——
+  const dust = document.getElementById('dust');
+  for (let i = 0; i < 34; i++) {
+    const el = document.createElement('i');
+    const s = Math.random() * 2.6 + 1;
+    el.style.left = (Math.random() * 100) + '%';
+    el.style.bottom = (-Math.random() * 40) + '%';
+    el.style.width = el.style.height = s.toFixed(1) + 'px';
+    el.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+    el.style.animationDuration = (18 + Math.random() * 22).toFixed(1) + 's';
+    el.style.animationDelay = (-Math.random() * 30).toFixed(1) + 's';
+    dust.appendChild(el);
+  }
+
+  // —— 台词库 ——
+  const RULES = [
+    { k: ['你是谁', '介绍', '名字'], a: [
+      '帕秋莉·诺蕾姬。住在这座图书馆里的人。\n你要借书就直说，不要站在那里挡光。',
+      '一个魔法使。体弱，懒，书很多。就这样。'
+    ]},
+    { k: ['你好', '在吗', '嗨', 'hi', 'hello'], a: [
+      '……嗯。\n我听见了，只是没抬头。',
+      '在。书比你先到。'
+    ]},
+    { k: ['图书馆', '书', '藏书'], a: [
+      '这里大概有十万册。有几本不能碰，碰了会咬人。\n你要找什么，说出关键词，我懒得带你走过去。',
+      '书都在。人不一定在。'
+    ]},
+    { k: ['魔法', '魔导', '咒'], a: [
+      '魔法不是许愿。是把元素、时序、代价算清楚。\n大多数人只想跳过第三步。',
+      '想学？先从抄书开始。抄三年。'
+    ]},
+    { k: ['作业', '题', '考试', '论文'], a: [
+      '把题念一遍。\n……念完了？那你自己先写第一行。我只看你写的部分。',
+      '我不替你写。但我可以告诉你哪一步是错的。前提是你先动笔。'
+    ]},
+    { k: ['无聊', '好无聊', '没事干'], a: [
+      '无聊是好事。说明你没有在还债。',
+      '那就去睡觉。睡着的人不会觉得无聊。'
+    ]},
+    { k: ['累', '困', '睡', '不舒服'], a: [
+      '那就躺下。书又不会跑。\n……除非是我没看懂的那几本。',
+      '我也累。我们各躺各的。'
+    ]},
+    { k: ['再见', '拜拜', '走了', '晚安'], a: [
+      '嗯。门在那边。\n下次来之前先想好要借什么。',
+      '晚安。别把书折角。'
+    ]},
+    { k: ['喜欢', '爱', '可爱'], a: [
+      '……这种问题，去问魔理沙。她比较擅长回答。',
+      '喜欢书可以。喜欢我，先说清楚喜欢哪一部分。'
+    ]},
+    { k: ['天气', '今天', '外面'], a: [
+      '外面的事我不太清楚。这间屋子没有窗。',
+      '不知道。我的世界是书架、烛台和灰尘。'
+    ]},
+    { k: ['代码', '编程', 'bug', '程序'], a: [
+      '代码也是一种咒文。写错了不会爆炸，会安静地错下去。更麻烦。',
+      '先看报错。报错比你有耐心。'
+    ]},
+    { k: ['谢谢', '感谢', '多谢'], a: [
+      '不用谢。把书放回原位就行。',
+      '……嗯。'
+    ]}
+  ];
+
+  const FALLBACK = [
+    '……（翻页声）\n你说什么？我刚才在看书。',
+    '这个问题我现在答不上来。\n你换个说法，或者过一会儿再来。',
+    '嗯。\n（她没有抬头。）',
+    '图书馆里不适合讨论这个。\n……不过你可以继续说，我在听。',
+    '你说话的方式，很像那些来借书又不知道借什么的人。'
+  ];
+
+  const OPENERS = [
+    '……又是你。\n要借书，还是只是路过？',
+    '门没锁。\n进来的时候轻一点，灰会落下来。'
+  ];
+
+  const log = document.getElementById('log');
+  const input = document.getElementById('input');
+  const form = document.getElementById('composer');
+  let busy = false;
+
+  function el(tag, cls, text){
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function scroll(){
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function addMe(text){
+    const row = el('div', 'msg me');
+    row.appendChild(el('div', 'bubble', text));
+    log.appendChild(row);
+    scroll();
+  }
+
+  function bubble(){
+    const row = el('div', 'msg them');
+    const mini = el('div', 'mini');
+    mini.setAttribute('aria-hidden', 'true');
+    const b = el('div', 'bubble');
+    row.appendChild(mini); row.appendChild(b);
+    log.appendChild(row);
+    scroll();
+    return b;
+  }
+
+  function typing(b){
+    b.classList.add('typing');
+    b.innerHTML = '';
+    for (let i = 0; i < 3; i++) b.appendChild(el('span', 'dot'));
+    scroll();
+  }
+
+  function typeOut(b, text, done){
+    b.classList.remove('typing');
+    b.textContent = '';
+    let i = 0;
+    const step = () => {
+      if (i >= text.length){ if (done) done(); return; }
+      b.textContent += text[i++];
+      scroll();
+      // 标点处停久一点，像在翻书
+      const ch = text[i - 1];
+      const pause = '。！？…\n'.includes(ch) ? 130 : ('，、；：'.includes(ch) ? 70 : 26);
+      setTimeout(step, pause);
+    };
+    setTimeout(step, 240);
+  }
+
+  function pick(list){
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function hash(s){
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  function reply(text){
+    const q = text.toLowerCase();
+    for (const r of RULES){
+      if (r.k.some(k => q.includes(k))) return pick(r.a);
+    }
+    const h = hash(text);
+    return FALLBACK[h % FALLBACK.length];
+  }
+
+  function say(userText){
+    if (busy || !userText.trim()) return;
+    busy = true;
+    addMe(userText.trim());
+    input.value = '';
+    const b = bubble();
+    typing(b);
+    const wait = 420 + Math.random() * 620;
+    setTimeout(() => {
+      typeOut(b, reply(userText), () => { busy = false; });
+    }, wait);
+  }
+
+  form.addEventListener('submit', e => { e.preventDefault(); say(input.value); });
+  document.getElementById('sugg').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-say]');
+    if (btn) say(btn.getAttribute('data-say'));
+  });
+
+  // 开场
+  setTimeout(() => {
+    const b = bubble();
+    typing(b);
+    setTimeout(() => typeOut(b, pick(OPENERS)), 700);
+  }, 600);
+})();
+</script>
+</body>
+</html>
