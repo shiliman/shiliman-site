@@ -1,3 +1,4 @@
 _preview*.png
 .vercel
 node_modules
+_svg-check.png

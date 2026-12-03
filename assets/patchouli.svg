@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="600" height="800" role="img" aria-label="帕秋莉·诺蕾姬">
+  <defs>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b4a9c"/>
+      <stop offset=".55" stop-color="#573a80"/>
+      <stop offset="1" stop-color="#43295f"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2cdf6"/>
+      <stop offset="1" stop-color="#bd9ada"/>
+    </linearGradient>
+    <linearGradient id="gown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe3fb"/>
+      <stop offset="1" stop-color="#d9c4f0"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3ec"/>
+      <stop offset="1" stop-color="#f9dcca"/>
+    </linearGradient>
+    <pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#f3eafd"/>
+      <rect width="5" height="10" fill="#dfcdf4"/>
+    </pattern>
+    <radialGradient id="halo" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#8f6ad0" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8f6ad0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="200" cy="240" rx="160" ry="185" fill="url(#halo)"/>
+
+  <!-- 后发 -->
+  <path d="M124 176 C98 232 96 318 106 380 C118 392 140 392 148 380 C136 318 138 240 152 196 Z" fill="url(#hair)"/>
+  <path d="M276 176 C302 232 304 318 294 380 C282 392 260 392 252 380 C264 318 262 240 248 196 Z" fill="url(#hair)"/>
+  <path d="M150 178 C158 274 154 348 160 392 L200 402 L240 392 C246 348 242 274 250 178 Z" fill="#3f2760"/>
+
+  <!-- 睡裙 -->
+  <path d="M146 306 C148 288 170 278 200 278 C230 278 252 288 254 306 L266 414 C250 430 150 430 134 414 Z" fill="url(#stripe)"/>
+  <path d="M146 306 C148 288 170 278 200 278 C230 278 252 288 254 306 L258 340 C236 328 164 328 142 340 Z" fill="url(#gown)" opacity=".85"/>
+  <!-- 白色荷叶边领口 -->
+  <path d="M162 292 C170 284 186 280 200 280 C214 280 230 284 238 292 C232 300 220 304 210 300 C204 306 196 306 190 300 C180 304 168 300 162 292 Z" fill="#fffcff"/>
+
+  <!-- 左袖 + 右袖 -->
+  <path d="M148 306 C132 320 126 348 130 372 C140 380 156 376 160 366 C158 344 158 324 162 312 Z" fill="url(#gown)"/>
+  <path d="M252 306 C268 320 274 348 270 372 C260 380 244 376 240 366 C242 344 242 324 238 312 Z" fill="url(#gown)"/>
+  <path d="M131 366 C136 374 150 377 158 369" stroke="#c5a8e2" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M269 366 C264 374 250 377 242 369" stroke="#c5a8e2" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- 书 -->
+  <g transform="rotate(-8 246 350)">
+    <rect x="216" y="318" width="76" height="96" rx="5" fill="#4a2f6e"/>
+    <rect x="222" y="322" width="66" height="88" rx="3" fill="#f7f2ff"/>
+    <rect x="216" y="318" width="10" height="96" rx="4" fill="#3a2159"/>
+    <path d="M254 326 L254 406" stroke="#d9c8ee" stroke-width="2"/>
+    <path d="M230 344 H248 M230 358 H248 M260 344 H278 M260 358 H278" stroke="#cdbde4" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- 手 -->
+  <path d="M242 344 C252 340 260 346 262 354 C264 362 256 368 248 366 C242 364 238 352 242 344 Z" fill="url(#skin)"/>
+
+  <!-- 头发前片 -->
+  <path d="M140 178 C146 132 170 112 200 112 C230 112 254 132 260 178
+           C254 166 245 158 236 156 C230 172 220 180 208 180
+           C204 187 196 188 188 186 C178 190 166 188 158 180
+           C150 184 144 182 140 178 Z" fill="url(#hair)"/>
+  <path d="M186 116 C196 140 204 158 207 176 C199 172 191 158 185 142 C183 132 184 123 186 116 Z" fill="#7d5aa8" opacity=".55"/>
+  <path d="M214 116 C206 140 200 158 198 176 C204 170 210 158 215 144 C217 134 216 124 214 116 Z" fill="#7d5aa8" opacity=".35"/>
+
+  <!-- 脸 -->
+  <path d="M154 190 C154 158 174 142 200 142 C226 142 246 158 246 190 L246 226 C246 258 226 276 200 276 C174 276 154 258 154 226 Z" fill="url(#skin)"/>
+  <!-- 刘海阴影 -->
+  <path d="M154 190 C160 174 176 164 200 164 C224 164 240 174 246 190 C240 178 224 172 200 172 C176 172 160 178 154 190 Z" fill="#d9a98f" opacity=".22"/>
+
+  <!-- 眼睛：半睁 -->
+  <g>
+    <ellipse cx="178" cy="218" rx="10" ry="9" fill="#fff7fb"/>
+    <ellipse cx="222" cy="218" rx="10" ry="9" fill="#fff7fb"/>
+    <ellipse cx="178" cy="219" rx="6.4" ry="7.4" fill="#7d5bb5"/>
+    <ellipse cx="222" cy="219" rx="6.4" ry="7.4" fill="#7d5bb5"/>
+    <ellipse cx="178" cy="221" rx="3" ry="3.4" fill="#2b1a44"/>
+    <ellipse cx="222" cy="221" rx="3" ry="3.4" fill="#2b1a44"/>
+    <circle cx="175.6" cy="215.4" r="1.8" fill="#fff" opacity=".95"/>
+    <circle cx="219.6" cy="215.4" r="1.8" fill="#fff" opacity=".95"/>
+    <!-- 压低的眼皮 -->
+    <path d="M167 214 C173 209 184 209 190 214" stroke="#4a2f6e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M210 214 C216 209 227 209 233 214" stroke="#4a2f6e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 腮红 + 嘴 -->
+  <ellipse cx="163" cy="232" rx="10" ry="4.4" fill="#f0a8b6" opacity=".45"/>
+  <ellipse cx="237" cy="232" rx="10" ry="4.4" fill="#f0a8b6" opacity=".45"/>
+  <path d="M194 244 C197 247 203 247 206 244" stroke="#c97f7f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+  <!-- 睡帽 -->
+  <path d="M120 154 C114 110 148 76 200 76 C252 76 286 110 280 154 Z" fill="url(#cap)"/>
+  <g opacity=".55">
+    <path d="M152 156 C146 116 166 88 200 80 C186 92 174 120 170 156 Z" fill="#f6ecff"/>
+    <path d="M230 156 C238 114 218 88 200 80 C216 94 226 122 228 156 Z" fill="#f6ecff"/>
+  </g>
+  <!-- 黑色新月 -->
+  <path d="M246 100 C232 106 226 120 231 134 C236 146 250 152 262 146 C252 144 245 136 244 126 C243 116 247 107 246 100 Z" fill="#15101f"/>
+  <!-- 帽檐荷叶边 -->
+  <rect x="110" y="146" width="180" height="14" rx="7" fill="#fffcff"/>
+  <g fill="#fffcff">
+    <circle cx="124" cy="157" r="9"/><circle cx="146" cy="159" r="9"/>
+    <circle cx="168" cy="159" r="9"/><circle cx="190" cy="159" r="9"/>
+    <circle cx="210" cy="159" r="9"/><circle cx="232" cy="159" r="9"/>
+    <circle cx="254" cy="159" r="9"/><circle cx="276" cy="157" r="9"/>
+  </g>
+
+  <!-- 缎带：帽侧红、颈前红、右侧蓝 -->
+  <g>
+    <path d="M118 150 C104 140 92 142 90 152 C88 162 100 168 112 162 Z" fill="#c14e6d"/>
+    <path d="M120 162 C108 168 96 172 96 180 C96 188 108 188 118 178 Z" fill="#c14e6d"/>
+    <circle cx="118" cy="160" r="4.4" fill="#d9677f"/>
+    <path d="M282 148 C296 140 308 144 308 154 C308 164 296 168 284 160 Z" fill="#5a8ad2"/>
+    <path d="M280 160 C292 168 302 174 300 182 C298 190 286 188 278 178 Z" fill="#5a8ad2"/>
+    <circle cx="281" cy="159" r="4.2" fill="#79a3df"/>
+  </g>
+
+  <!-- 颈前红蝴蝶结 -->
+  <path d="M200 284 C192 274 178 272 176 280 C174 290 188 294 198 288 Z" fill="#c14e6d"/>
+  <path d="M200 284 C208 274 222 272 224 280 C226 290 212 294 202 288 Z" fill="#c14e6d"/>
+  <circle cx="200" cy="285" r="5" fill="#d9677f"/>
+</svg>
